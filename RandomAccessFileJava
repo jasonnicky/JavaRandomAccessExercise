@@ -1,0 +1,23 @@
+package javarandomaccessdemo;
+import java.io.*;
+public class JavaRandomAccessDemo 
+{
+    public static void main(String[] args) throws Exception
+    {
+        // TODO code application logic here
+        RandomAccessFile raf = new RandomAccessFile("C:/Users/jason/MyJava2025/Data.txt","rw");
+        // byte b[] = {'A','B','C','D','E','F','G','H','I','J'};
+        System.out.println((char)raf.read()); // A
+        System.out.println((char)raf.read()); // B
+        System.out.println((char)raf.read()); // C
+        raf.write('d'); // Overwrite D to d 
+        System.out.println((char)raf.read()); // E
+        raf.skipBytes(3); // skips F G H
+        System.out.println((char)raf.read());// I
+        raf.seek(3); // print element at 3rd index
+        System.out.println((char)raf.read()); // d
+        System.out.println(raf.getFilePointer()); // 4  
+        raf.seek(raf.getFilePointer()+2); // move forward by 2 places
+        System.out.println((char)raf.read()); // G, skips E, F
+    }
+}
